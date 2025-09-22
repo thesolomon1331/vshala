@@ -248,6 +248,8 @@ const Permissions = () => {
                         {formatDate(p.created_at)}
                       </div>
                     </td>
+
+                   
                   </tr>
                 ))
               ) : (

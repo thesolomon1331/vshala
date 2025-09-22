@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const BASEURL = "https://anjuman.vshala.in/api";
+export const BASEURL = "https://api.myvkmunavalli.in/api";
 
 // Create Axios instance
 const axiosInstance = axios.create({

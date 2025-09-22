@@ -3,6 +3,7 @@ import axiosInstance from "../../../services/axiosInstance";
 import { useSchool } from "../context/SchoolContext";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useNavigate } from "react-router-dom";
 
 const searchFields = [
   { label: "Admission Number", value: "admission_number" },
@@ -18,7 +19,10 @@ const searchFields = [
 ];
 
 const StudentList = () => {
+      const navigate = useNavigate();
   const { selectedSchool, selectedSession } = useSchool();
+
+
 
   const [allStudents, setAllStudents] = useState([]);
   const [classOptions, setClassOptions] = useState([]);
@@ -225,10 +229,11 @@ useEffect(() => {
                 { label: "Admission #", key: "admission_number" },
                 { label: "Enrollment #", key: "enrollment_number" },
                 { label: "Phone", key: "phone" },
-                { label: "Class", key: "class_label" },
-                { label: "Section", key: "section_label" },
+                { label: "Class", key: "class_link" },
+                { label: "Section", key: "section" },
                 { label: "Father", key: "father_name" },
                 { label: "Roll No", key: "roll_number" },
+             
               ].map((col) => (
                 <th
                   key={col.key}
@@ -245,6 +250,7 @@ useEffect(() => {
               ))}
               <th className="p-3 text-left">Status</th>
               <th className="p-3 text-left">Photo</th>
+              <th className="p-3 text-left">Action</th>
             </tr>
           </thead>
           <tbody>
@@ -267,8 +273,8 @@ useEffect(() => {
                   <td className="p-3">{stu.admission_number}</td>
                   <td className="p-3">{stu.enrollment_number}</td>
                   <td className="p-3">{stu.phone}</td>
-                  <td className="p-3">{stu.class_label}</td>
-                  <td className="p-3">{stu.section_label}</td>
+                  <td className="p-3">{stu.class_link}</td>
+                  <td className="p-3">{stu.section}</td>
                   <td className="p-3">{stu.father_name}</td>
                   <td className="p-3">{stu.roll_number}</td>
                   <td className="p-3">
@@ -292,6 +298,16 @@ useEffect(() => {
                     ) : (
                       <div className="w-10 h-10 rounded-full bg-gray-200" />
                     )}
+                  </td>
+                  <td className="p-3">
+                    <button
+                      onClick={() =>
+                        navigate(`/school-admin/student/edit/${stu.id}/`)
+                      }
+                      className="inline-flex items-center gap-1.5 text-sm text-purple-700 hover:text-purple-900 font-medium px-2 py-1 rounded hover:bg-purple-100"
+                      title="Edit role">
+                   Edit
+                    </button>
                   </td>
                 </tr>
               ))
